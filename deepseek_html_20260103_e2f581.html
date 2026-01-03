@@ -1,0 +1,2374 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>پنل کاربری SODmAX CityVerse - نسخه موبایل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0066FF;
+            --primary-dark: #0052CC;
+            --primary-light: #3395FF;
+            --secondary: #00D4AA;
+            --accent: #FF6B35;
+            --premium: #FFD700;
+            
+            --bg-primary: #0a0f1c;
+            --bg-secondary: #131a2d;
+            --bg-surface: rgba(25, 35, 60, 0.9);
+            --bg-card: rgba(30, 41, 59, 0.8);
+            
+            --text-primary: #ffffff;
+            --text-secondary: #d1d5db;
+            --text-tertiary: #9ca3af;
+            --text-muted: #6b7280;
+            
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+            --shadow-primary: 0 0 20px rgba(0, 102, 255, 0.4);
+            
+            --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            --gradient-secondary: linear-gradient(135deg, var(--secondary) 0%, #06b6d4 100%);
+            --gradient-accent: linear-gradient(135deg, var(--accent) 0%, #f97316 100%);
+            --gradient-dark: linear-gradient(135deg, var(--bg-primary) 0%, #1a2332 100%);
+            --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+            
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-bounce: 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+            
+            --space-xs: 6px;
+            --space-sm: 12px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 40px;
+            
+            --z-header: 100;
+            --z-menu: 200;
+            --z-modal: 300;
+            --z-toast: 400;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 15px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            padding-bottom: 80px;
+            position: relative;
+        }
+
+        /* پس‌زمینه ساده‌تر برای موبایل */
+        .mobile-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-dark);
+            z-index: -2;
+        }
+
+        /* هدر موبایل */
+        .mobile-header {
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            padding: var(--space-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: var(--z-header);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-mobile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        .logo-icon-mobile {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 900;
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .logo-text-mobile {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-title-mobile {
+            font-size: 16px;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        .logo-subtitle-mobile {
+            font-size: 10px;
+            color: var(--text-tertiary);
+        }
+
+        /* دکمه‌های هدر */
+        .header-actions-mobile {
+            display: flex;
+            gap: var(--space-sm);
+        }
+
+        .header-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+
+        .header-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            background: var(--accent);
+            color: white;
+            font-size: 10px;
+            font-weight: 900;
+            width: 18px;
+            height: 18px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--bg-surface);
+        }
+
+        /* منوی کشویی موبایل */
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 85%;
+            height: 100%;
+            background: var(--bg-surface);
+            backdrop-filter: blur(30px);
+            z-index: var(--z-menu);
+            transition: right var(--transition-bounce);
+            padding: var(--space-xl) var(--space-lg);
+            overflow-y: auto;
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu-overlay.active {
+            right: 0;
+        }
+
+        .menu-header-mobile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            margin-bottom: var(--space-xl);
+            padding-bottom: var(--space-lg);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .user-avatar-mobile {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .user-info-mobile h4 {
+            font-size: 16px;
+            font-weight: 900;
+            margin-bottom: 4px;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .user-info-mobile p {
+            font-size: 12px;
+            color: var(--text-tertiary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: var(--radius-full);
+            position: relative;
+        }
+
+        .status-dot::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: var(--secondary);
+            border-radius: inherit;
+            opacity: 0.3;
+            animation: pulse 2s infinite;
+        }
+
+        .mobile-nav {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-xs);
+            margin-bottom: var(--space-xl);
+        }
+
+        .nav-group-mobile {
+            margin-bottom: var(--space-lg);
+        }
+
+        .nav-group-title-mobile {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: var(--space-md);
+            padding: 0 var(--space-sm);
+        }
+
+        .nav-item-mobile {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-lg);
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-item-mobile::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--gradient-primary);
+            transform: translateX(100%);
+            transition: transform var(--transition-base);
+        }
+
+        .nav-item-mobile:hover,
+        .nav-item-mobile.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            transform: translateX(-4px);
+        }
+
+        .nav-item-mobile:hover::before,
+        .nav-item-mobile.active::before {
+            transform: translateX(0);
+        }
+
+        .nav-icon-mobile {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .nav-label-mobile {
+            font-size: 14px;
+            font-weight: 600;
+            flex: 1;
+        }
+
+        .nav-badge-mobile {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            font-size: 10px;
+            font-weight: 700;
+            min-width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-stats-mobile {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            margin-top: auto;
+            padding-top: var(--space-xl);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .menu-stat {
+            text-align: center;
+            padding: var(--space-sm);
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-md);
+        }
+
+        .stat-value-menu {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-label-menu {
+            font-size: 9px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* محتوای اصلی */
+        .mobile-content {
+            padding: var(--space-md);
+            padding-top: 0;
+        }
+
+        /* بخش‌های محتوا */
+        .content-section-mobile {
+            display: none;
+            animation: fadeInMobile 0.3s ease-out;
+        }
+
+        .content-section-mobile.active {
+            display: block;
+        }
+
+        @keyframes fadeInMobile {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* کارت‌های موبایل */
+        .mobile-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border-radius: var(--radius-xl);
+            padding: var(--space-lg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            margin-bottom: var(--space-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mobile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+
+        .card-title-mobile {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+        }
+
+        /* ویجت‌های سریع موبایل */
+        .quick-stats-mobile {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-sm);
+            margin-bottom: var(--space-lg);
+        }
+
+        .quick-stat {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-base);
+        }
+
+        .quick-stat:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .stat-main-mobile {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+            line-height: 1;
+        }
+
+        .stat-label-mobile {
+            font-size: 11px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* مرکز استخراج موبایل */
+        .miner-mobile-container {
+            text-align: center;
+            margin: var(--space-xl) 0;
+        }
+
+        .miner-3d-mobile {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto var(--space-lg);
+            background: linear-gradient(145deg, 
+                rgba(0, 102, 255, 0.15) 0%,
+                rgba(30, 41, 59, 0.9) 50%,
+                rgba(0, 102, 255, 0.05) 100%);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            position: relative;
+            border: 3px solid transparent;
+            animation: 
+                minerFloatMobile 6s ease-in-out infinite,
+                minerGlowMobile 4s infinite alternate;
+            box-shadow: 
+                inset 0 0 40px rgba(0, 102, 255, 0.3),
+                0 16px 40px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(0, 102, 255, 0.2);
+        }
+
+        .miner-core-mobile {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .core-icon-mobile {
+            font-size: 48px;
+            margin-bottom: var(--space-md);
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: 
+                iconPulseMobile 2s infinite,
+                iconRotateMobile 20s infinite linear;
+        }
+
+        .click-reward-mobile {
+            font-size: 24px;
+            font-weight: 900;
+            color: var(--text-primary);
+            text-shadow: 
+                0 2px 8px rgba(0, 102, 255, 0.5),
+                0 0 20px rgba(0, 102, 255, 0.8);
+            margin-bottom: var(--space-xs);
+        }
+
+        .mining-controls-mobile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .mining-btn-mobile {
+            padding: var(--space-md);
+            border-radius: var(--radius-lg);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: var(--gradient-glass);
+            color: var(--text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-bounce);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mining-btn-mobile:active {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-md);
+        }
+
+        /* مأموریت‌های موبایل */
+        .mission-item-mobile {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: var(--space-sm);
+            transition: all var(--transition-base);
+        }
+
+        .mission-item-mobile:active {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(4px);
+        }
+
+        .mission-header-mobile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-sm);
+        }
+
+        .mission-name-mobile {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            flex: 1;
+        }
+
+        .mission-reward-mobile {
+            background: var(--gradient-secondary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .progress-bar-mobile {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: 6px;
+        }
+
+        .progress-fill-mobile {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            transition: width 1s ease;
+            position: relative;
+        }
+
+        .progress-text-mobile {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--text-tertiary);
+        }
+
+        /* پاداش‌های موبایل */
+        .rewards-grid-mobile {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--space-md);
+            margin-bottom: var(--space-lg);
+        }
+
+        .reward-item-mobile {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all var(--transition-bounce);
+        }
+
+        .reward-item-mobile:active {
+            transform: scale(0.95) rotate(5deg);
+            border-color: var(--primary);
+        }
+
+        .reward-icon-mobile {
+            font-size: 24px;
+            margin-bottom: var(--space-sm);
+        }
+
+        .reward-amount-mobile {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .reward-type-mobile {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* دکمه موبایل */
+        .btn-mobile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: var(--space-md) var(--space-lg);
+            border-radius: var(--radius-lg);
+            border: none;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-decoration: none;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .btn-mobile-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-mobile-primary:active {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-mobile-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-primary);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-mobile-secondary:active {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .btn-mobile-success {
+            background: var(--gradient-secondary);
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-mobile-premium {
+            background: var(--gradient-premium);
+            color: #000;
+            box-shadow: var(--shadow-md);
+            font-weight: 800;
+        }
+
+        /* نوار پایین موبایل */
+        .mobile-bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--bg-surface);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            justify-content: space-around;
+            padding: var(--space-sm) 0;
+            z-index: var(--z-header);
+        }
+
+        .bottom-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-tertiary);
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            padding: var(--space-xs) var(--space-sm);
+            border-radius: var(--radius-md);
+            min-width: 60px;
+        }
+
+        .bottom-nav-item.active,
+        .bottom-nav-item:active {
+            color: var(--primary);
+            background: rgba(0, 102, 255, 0.1);
+        }
+
+        .bottom-nav-icon {
+            font-size: 18px;
+        }
+
+        .bottom-nav-label {
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* مودال موبایل */
+        .modal-mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal);
+            opacity: 0;
+            transition: opacity var(--transition-base);
+            padding: var(--space-md);
+        }
+
+        .modal-mobile-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-mobile-content {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            padding: var(--space-lg);
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(40px) scale(0.9);
+            transition: all var(--transition-bounce);
+            position: relative;
+        }
+
+        .modal-mobile-overlay.active .modal-mobile-content {
+            transform: translateY(0) scale(1);
+        }
+
+        .modal-header-mobile {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-lg);
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .modal-title-mobile {
+            font-size: 18px;
+            font-weight: 900;
+            color: var(--text-primary);
+        }
+
+        .close-modal-mobile {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: var(--text-primary);
+            width: 36px;
+            height: 36px;
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+
+        .close-modal-mobile:active {
+            background: var(--gradient-primary);
+            transform: rotate(90deg);
+        }
+
+        /* توست موبایل */
+        .toast-container-mobile {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            z-index: var(--z-toast);
+            padding: 0 var(--space-md);
+            pointer-events: none;
+        }
+
+        .toast-mobile {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            padding: var(--space-md);
+            border-left: 4px solid var(--primary);
+            box-shadow: var(--shadow-lg);
+            backdrop-filter: blur(20px);
+            animation: slideDownMobile 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            display: flex;
+            align-items: flex-start;
+            gap: var(--space-sm);
+            margin-bottom: var(--space-sm);
+            pointer-events: auto;
+        }
+
+        .toast-icon-mobile {
+            width: 28px;
+            height: 28px;
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .toast-content-mobile {
+            flex: 1;
+        }
+
+        .toast-title-mobile {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .toast-message-mobile {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* انیمیشن‌های موبایل */
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+
+        @keyframes minerFloatMobile {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+            75% {
+                transform: translateY(-15px) rotate(-5deg);
+            }
+        }
+
+        @keyframes minerGlowMobile {
+            0%, 100% {
+                box-shadow: 
+                    inset 0 0 40px rgba(0, 102, 255, 0.3),
+                    0 16px 40px rgba(0, 0, 0, 0.5),
+                    0 0 50px rgba(0, 102, 255, 0.2);
+            }
+            50% {
+                box-shadow: 
+                    inset 0 0 40px rgba(0, 102, 255, 0.4),
+                    0 16px 40px rgba(0, 0, 0, 0.5),
+                    0 0 80px rgba(0, 102, 255, 0.4);
+            }
+        }
+
+        @keyframes iconPulseMobile {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        @keyframes iconRotateMobile {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes slideDownMobile {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* بهبود برای تبلت */
+        @media (min-width: 768px) {
+            .mobile-menu-overlay {
+                width: 300px;
+            }
+            
+            .rewards-grid-mobile {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            
+            .mining-controls-mobile {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        /* اسکرول‌بار سفارشی */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: var(--radius-full);
+        }
+
+        /* لودر */
+        .loader-mobile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-xl);
+        }
+
+        .loader-mobile::after {
+            content: '';
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--primary);
+            border-radius: var(--radius-full);
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* حالت افقی */
+        @media (orientation: landscape) and (max-height: 600px) {
+            .mobile-header {
+                padding: var(--space-sm) var(--space-md);
+            }
+            
+            .mobile-content {
+                padding: var(--space-sm);
+            }
+            
+            .mobile-card {
+                padding: var(--space-md);
+                margin-bottom: var(--space-md);
+            }
+            
+            .miner-3d-mobile {
+                width: 150px;
+                height: 150px;
+                margin: var(--space-sm) auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- پس‌زمینه -->
+    <div class="mobile-background"></div>
+    
+    <!-- هدر موبایل -->
+    <header class="mobile-header">
+        <div class="logo-mobile">
+            <div class="logo-icon-mobile">⚡</div>
+            <div class="logo-text-mobile">
+                <div class="logo-title-mobile">SODmAX</div>
+                <div class="logo-subtitle-mobile">CityVerse Pro</div>
+            </div>
+        </div>
+        
+        <div class="header-actions-mobile">
+            <button class="header-btn" onclick="showNotificationsMobile()">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">5</span>
+            </button>
+            <button class="header-btn" onclick="toggleMenu()">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- منوی کشویی -->
+    <div class="mobile-menu-overlay" id="mobileMenu">
+        <div class="menu-header-mobile">
+            <div class="user-avatar-mobile">ع</div>
+            <div class="user-info-mobile">
+                <h4>علی محمدی</h4>
+                <p>
+                    <span class="status-dot"></span>
+                    آنلاین - سطح ۵
+                </p>
+            </div>
+        </div>
+        
+        <nav class="mobile-nav">
+            <div class="nav-group-mobile">
+                <div class="nav-group-title-mobile">اصلی</div>
+                <a href="#dashboard" class="nav-item-mobile active" onclick="showSectionMobile('dashboard')">
+                    <div class="nav-icon-mobile"><i class="fas fa-chart-pie"></i></div>
+                    <div class="nav-label-mobile">داشبورد</div>
+                </a>
+                <a href="#mining" class="nav-item-mobile" onclick="showSectionMobile('mining')">
+                    <div class="nav-icon-mobile"><i class="fas fa-hard-hat"></i></div>
+                    <div class="nav-label-mobile">استخراج</div>
+                    <span class="nav-badge-mobile">جدید</span>
+                </a>
+                <a href="#wallet" class="nav-item-mobile" onclick="showSectionMobile('wallet')">
+                    <div class="nav-icon-mobile"><i class="fas fa-wallet"></i></div>
+                    <div class="nav-label-mobile">کیف پول</div>
+                </a>
+            </div>
+            
+            <div class="nav-group-mobile">
+                <div class="nav-group-title-mobile">بازی و سرگرمی</div>
+                <a href="#missions" class="nav-item-mobile" onclick="showSectionMobile('missions')">
+                    <div class="nav-icon-mobile"><i class="fas fa-tasks"></i></div>
+                    <div class="nav-label-mobile">مأموریت‌ها</div>
+                    <span class="nav-badge-mobile">3</span>
+                </a>
+                <a href="#rewards" class="nav-item-mobile" onclick="showSectionMobile('rewards')">
+                    <div class="nav-icon-mobile"><i class="fas fa-gift"></i></div>
+                    <div class="nav-label-mobile">پاداش‌ها</div>
+                </a>
+            </div>
+            
+            <div class="nav-group-mobile">
+                <div class="nav-group-title-mobile">سیستم</div>
+                <a href="#support" class="nav-item-mobile" onclick="showSectionMobile('support')">
+                    <div class="nav-icon-mobile"><i class="fas fa-headset"></i></div>
+                    <div class="nav-label-mobile">پشتیبانی</div>
+                </a>
+                <a href="#settings" class="nav-item-mobile" onclick="showSectionMobile('settings')">
+                    <div class="nav-icon-mobile"><i class="fas fa-cog"></i></div>
+                    <div class="nav-label-mobile">تنظیمات</div>
+                </a>
+            </div>
+        </nav>
+        
+        <div class="menu-stats-mobile">
+            <div class="menu-stat">
+                <div class="stat-value-menu">1.8M</div>
+                <div class="stat-label-menu">SOD</div>
+            </div>
+            <div class="menu-stat">
+                <div class="stat-value-menu">28K</div>
+                <div class="stat-label-menu">تومان</div>
+            </div>
+            <div class="menu-stat">
+                <div class="stat-value-menu">124K</div>
+                <div class="stat-label-menu">درآمد کل</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- محتوای اصلی -->
+    <main class="mobile-content">
+        <!-- داشبورد -->
+        <section id="dashboard" class="content-section-mobile active">
+            <!-- آمار سریع -->
+            <div class="quick-stats-mobile">
+                <div class="quick-stat" onclick="showModalMobile('walletModal')">
+                    <div class="stat-main-mobile">1.8M</div>
+                    <div class="stat-label-mobile">SOD</div>
+                </div>
+                <div class="quick-stat" onclick="showModalMobile('walletModal')">
+                    <div class="stat-main-mobile">28K</div>
+                    <div class="stat-label-mobile">تومان</div>
+                </div>
+                <div class="quick-stat" onclick="showModalMobile('userModal')">
+                    <div class="stat-main-mobile">24</div>
+                    <div class="stat-label-mobile">زیرمجموعه</div>
+                </div>
+            </div>
+            
+            <!-- مرکز استخراج -->
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-hard-hat"></i>
+                    مرکز استخراج SOD
+                </h3>
+                
+                <div class="miner-mobile-container">
+                    <div class="miner-3d-mobile" onclick="manualMineMobile()">
+                        <div class="miner-core-mobile">
+                            <div class="core-icon-mobile">⚡</div>
+                            <div class="click-reward-mobile" id="clickRewardMobile">+180 SOD</div>
+                            <div style="color: var(--text-tertiary); font-size: 12px;">
+                                برای استخراج کلیک کنید
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mining-controls-mobile">
+                        <button class="mining-btn-mobile" onclick="toggleAutoMiningMobile()">
+                            <i class="fas fa-robot"></i>
+                            <span>خودکار</span>
+                        </button>
+                        <button class="mining-btn-mobile" onclick="boostMiningMobile()">
+                            <i class="fas fa-bolt"></i>
+                            <span>افزایش قدرت</span>
+                        </button>
+                        <button class="mining-btn-mobile" onclick="upgradeMinerMobile()">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>ارتقاء</span>
+                        </button>
+                        <button class="mining-btn-mobile" onclick="showMiningStatsMobile()">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>آمار</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- مأموریت‌های فعال -->
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-tasks"></i>
+                    مأموریت‌های فعال
+                </h3>
+                
+                <div class="mission-item-mobile" onclick="completeMissionMobile(1)">
+                    <div class="mission-header-mobile">
+                        <div class="mission-name-mobile">۱۰۰ کلیک در بازی</div>
+                        <div class="mission-reward-mobile">+۵۰۰ تومان</div>
+                    </div>
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill-mobile" style="width: 45%"></div>
+                    </div>
+                    <div class="progress-text-mobile">
+                        <span>پیشرفت</span>
+                        <span>۴۵/۱۰۰</span>
+                    </div>
+                </div>
+                
+                <div class="mission-item-mobile" onclick="completeMissionMobile(2)">
+                    <div class="mission-header-mobile">
+                        <div class="mission-name-mobile">دعوت ۵ دوست</div>
+                        <div class="mission-reward-mobile">+۱,۰۰۰ تومان</div>
+                    </div>
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill-mobile" style="width: 40%"></div>
+                    </div>
+                    <div class="progress-text-mobile">
+                        <span>پیشرفت</span>
+                        <span>۲/۵</span>
+                    </div>
+                </div>
+                
+                <button class="btn-mobile btn-mobile-secondary" style="margin-top: var(--space-md);" onclick="showAllMissionsMobile()">
+                    <i class="fas fa-list"></i>
+                    مشاهده همه مأموریت‌ها
+                </button>
+            </div>
+        </section>
+        
+        <!-- استخراج -->
+        <section id="mining" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-chart-line"></i>
+                    آمار استخراج
+                </h3>
+                
+                <div class="quick-stats-mobile">
+                    <div class="quick-stat">
+                        <div class="stat-main-mobile" id="miningPowerMobile">18x</div>
+                        <div class="stat-label-mobile">قدرت</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-main-mobile" id="miningTodayMobile">2,450</div>
+                        <div class="stat-label-mobile">امروز</div>
+                    </div>
+                    <div class="quick-stat">
+                        <div class="stat-main-mobile" id="miningTotalMobile">1.8M</div>
+                        <div class="stat-label-mobile">کل</div>
+                    </div>
+                </div>
+                
+                <div style="margin: var(--space-lg) 0;">
+                    <h4 style="font-size: 14px; color: var(--text-tertiary); margin-bottom: var(--space-sm);">
+                        <i class="fas fa-history"></i>
+                        تاریخچه استخراج
+                    </h4>
+                    <div style="background: rgba(255, 255, 255, 0.05); padding: var(--space-md); border-radius: var(--radius-lg);">
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; padding: var(--space-xs) 0;">
+                            <span>امروز</span>
+                            <span>+2,450 SOD</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; padding: var(--space-xs) 0; color: var(--text-tertiary);">
+                            <span>دیروز</span>
+                            <span>+3,210 SOD</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 12px; padding: var(--space-xs) 0; color: var(--text-tertiary);">
+                            <span>هفته جاری</span>
+                            <span>+15,840 SOD</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-crown"></i>
+                    ارتقاء ماینر
+                </h3>
+                
+                <div style="text-align: center; margin: var(--space-lg) 0;">
+                    <div style="font-size: 36px; font-weight: 900; color: var(--primary); margin-bottom: var(--space-sm);">
+                        سطح ۳
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-tertiary);">
+                        تا سطح بعدی: ۵۰,۰۰۰ SOD
+                    </div>
+                </div>
+                
+                <div style="background: rgba(255, 255, 255, 0.05); border-radius: var(--radius-lg); padding: var(--space-md); margin-bottom: var(--space-lg);">
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: var(--space-xs);">
+                        <span>قدرت فعلی</span>
+                        <span>۱۸x</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; margin-bottom: var(--space-xs); color: var(--text-tertiary);">
+                        <span>قدرت بعدی</span>
+                        <span>۲۳x</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-size: 12px; color: var(--text-tertiary);">
+                        <span>هزینه ارتقاء</span>
+                        <span>۵۰,۰۰۰ SOD</span>
+                    </div>
+                </div>
+                
+                <button class="btn-mobile btn-mobile-premium" onclick="upgradeMinerMobile()">
+                    <i class="fas fa-arrow-up"></i>
+                    ارتقاء ماینر (۵۰K SOD)
+                </button>
+            </div>
+        </section>
+        
+        <!-- کیف پول -->
+        <section id="wallet" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-wallet"></i>
+                    کیف پول چند ارزی
+                </h3>
+                
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+                        <div style="width: 40px; height: 40px; background: rgba(0, 102, 255, 0.2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--primary);">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 24px; font-weight: 900; color: var(--text-primary);">1,845,200</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">SOD</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+                        <div style="width: 40px; height: 40px; background: rgba(0, 212, 170, 0.2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: var(--secondary);">
+                            <i class="fas fa-money-bill-wave"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 24px; font-weight: 900; color: var(--text-primary);">28,400</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">تومان</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                        <div style="width: 40px; height: 40px; background: rgba(59, 130, 246, 0.2); border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center; color: #3b82f6;">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div style="flex: 1;">
+                            <div style="font-size: 24px; font-weight: 900; color: var(--text-primary);">120.5</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">USDT</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: var(--space-sm); margin-bottom: var(--space-lg);">
+                    <button class="btn-mobile btn-mobile-success" style="flex: 1;" onclick="withdrawTomanMobile()">
+                        <i class="fas fa-download"></i>
+                        برداشت
+                    </button>
+                    <button class="btn-mobile btn-mobile-secondary" style="flex: 1;" onclick="buySodMobile()">
+                        <i class="fas fa-shopping-cart"></i>
+                        خرید SOD
+                    </button>
+                    <button class="btn-mobile btn-mobile-primary" style="flex: 1;" onclick="convertCurrencyMobile()">
+                        <i class="fas fa-exchange-alt"></i>
+                        تبدیل
+                    </button>
+                </div>
+            </div>
+            
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-history"></i>
+                    آخرین تراکنش‌ها
+                </h3>
+                
+                <div style="max-height: 300px; overflow-y: auto;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                            <div style="width: 32px; height: 32px; background: rgba(0, 102, 255, 0.2); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 12px;">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">برداشت تومان</div>
+                                <div style="font-size: 11px; color: var(--text-tertiary);">امروز - ۱۴:۳۰</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 900; color: var(--secondary);">+۵۰,۰۰۰ تومان</div>
+                    </div>
+                    
+                    <div style="display: flex; justify-content: space-between; align-items: center; padding: var(--space-sm) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                            <div style="width: 32px; height: 32px; background: rgba(0, 212, 170, 0.2); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: var(--secondary); font-size: 12px;">
+                                <i class="fas fa-arrow-up"></i>
+                            </div>
+                            <div>
+                                <div style="font-size: 13px; font-weight: 700; color: var(--text-primary);">ارتقاء ماینر</div>
+                                <div style="font-size: 11px; color: var(--text-tertiary);">دیروز - ۱۰:۱۵</div>
+                            </div>
+                        </div>
+                        <div style="font-size: 14px; font-weight: 900; color: var(--accent);">-۲۵,۰۰۰ SOD</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- مأموریت‌ها -->
+        <section id="missions" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-trophy"></i>
+                    دستاوردهای شما
+                </h3>
+                
+                <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap; margin-bottom: var(--space-lg);">
+                    <div style="background: var(--gradient-primary); color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); font-size: 12px; font-weight: 600;">
+                        🥇 طلایی
+                    </div>
+                    <div style="background: var(--gradient-secondary); color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); font-size: 12px; font-weight: 600;">
+                        🤝 دعوت‌کننده
+                    </div>
+                    <div style="background: var(--gradient-accent); color: white; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); font-size: 12px; font-weight: 600;">
+                        ⚡ سریع
+                    </div>
+                    <div style="background: var(--gradient-premium); color: #000; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-full); font-size: 12px; font-weight: 600;">
+                        💎 الماسی
+                    </div>
+                </div>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 48px; font-weight: 900; color: var(--text-primary); margin-bottom: var(--space-xs);">۴۸</div>
+                    <div style="font-size: 12px; color: var(--text-tertiary);">مأموریت تکمیل شده</div>
+                </div>
+            </div>
+            
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-star"></i>
+                    مأموریت‌های ویژه
+                </h3>
+                
+                <div class="mission-item-mobile">
+                    <div class="mission-header-mobile">
+                        <div class="mission-name-mobile">رسیدن به سطح ۱۰</div>
+                        <div class="mission-reward-mobile">+۱۰,۰۰۰ تومان</div>
+                    </div>
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill-mobile" style="width: 50%"></div>
+                    </div>
+                    <div class="progress-text-mobile">
+                        <span>پیشرفت</span>
+                        <span>سطح ۵/۱۰</span>
+                    </div>
+                </div>
+                
+                <div class="mission-item-mobile">
+                    <div class="mission-header-mobile">
+                        <div class="mission-name-mobile">دعوت ۱۰۰ زیرمجموعه</div>
+                        <div class="mission-reward-mobile">+۵۰,۰۰۰ تومان</div>
+                    </div>
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill-mobile" style="width: 24%"></div>
+                    </div>
+                    <div class="progress-text-mobile">
+                        <span>پیشرفت</span>
+                        <span>۲۴/۱۰۰</span>
+                    </div>
+                </div>
+                
+                <div class="mission-item-mobile">
+                    <div class="mission-header-mobile">
+                        <div class="mission-name-mobile">استخراج ۱۰ میلیون SOD</div>
+                        <div class="mission-reward-mobile">+۱۰۰,۰۰۰ تومان</div>
+                    </div>
+                    <div class="progress-bar-mobile">
+                        <div class="progress-fill-mobile" style="width: 18.5%"></div>
+                    </div>
+                    <div class="progress-text-mobile">
+                        <span>پیشرفت</span>
+                        <span>۱.۸۵M/۱۰M</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- پاداش‌ها -->
+        <section id="rewards" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-gift"></i>
+                    پاداش‌های ویژه
+                </h3>
+                
+                <div class="rewards-grid-mobile">
+                    <div class="reward-item-mobile" onclick="claimRewardMobile('sod')">
+                        <div class="reward-icon-mobile">🎁</div>
+                        <div class="reward-amount-mobile">۱۰,۰۰۰</div>
+                        <div class="reward-type-mobile">SOD</div>
+                    </div>
+                    
+                    <div class="reward-item-mobile" onclick="claimRewardMobile('toman')">
+                        <div class="reward-icon-mobile">💰</div>
+                        <div class="reward-amount-mobile">۵,۰۰۰</div>
+                        <div class="reward-type-mobile">تومان</div>
+                    </div>
+                    
+                    <div class="reward-item-mobile" onclick="claimRewardMobile('boost')">
+                        <div class="reward-icon-mobile">⚡</div>
+                        <div class="reward-amount-mobile">۳x</div>
+                        <div class="reward-type-mobile">بوست</div>
+                    </div>
+                    
+                    <div class="reward-item-mobile" onclick="claimRewardMobile('premium')">
+                        <div class="reward-icon-mobile">👑</div>
+                        <div class="reward-amount-mobile">۷ روز</div>
+                        <div class="reward-type-mobile">Pro</div>
+                    </div>
+                </div>
+                
+                <button class="btn-mobile btn-mobile-success" style="margin-top: var(--space-lg);" onclick="claimAllRewardsMobile()">
+                    <i class="fas fa-gift"></i>
+                    دریافت همه پاداش‌ها
+                </button>
+            </div>
+            
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-calendar-alt"></i>
+                    پاداش روزانه
+                </h3>
+                
+                <div style="text-align: center; margin: var(--space-lg) 0;">
+                    <div style="font-size: 48px; font-weight: 900; color: var(--primary);">🎁</div>
+                    <div style="font-size: 16px; font-weight: 900; color: var(--text-primary); margin: var(--space-sm) 0;">
+                        پاداش روزانه شما آماده است!
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: var(--space-lg);">
+                        هر روز وارد شوید و پاداش دریافت کنید
+                    </div>
+                    
+                    <button class="btn-mobile btn-mobile-primary" onclick="claimDailyReward()">
+                        <i class="fas fa-gift"></i>
+                        دریافت پاداش روزانه
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- پشتیبانی -->
+        <section id="support" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-headset"></i>
+                    پشتیبانی آنلاین
+                </h3>
+                
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-primary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 900; color: var(--text-primary);">چت آنلاین</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">پاسخگویی ۲۴ ساعته</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md);">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-secondary); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 900; color: var(--text-primary);">سوالات متداول</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">پاسخ به رایج‌ترین سوالات</div>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: var(--space-sm);">
+                        <div style="width: 48px; height: 48px; background: var(--gradient-accent); border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; color: white; font-size: 20px;">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div>
+                            <div style="font-size: 16px; font-weight: 900; color: var(--text-primary);">آموزش‌ها</div>
+                            <div style="font-size: 12px; color: var(--text-tertiary);">ویدیو و راهنمای تصویری</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="btn-mobile btn-mobile-primary" onclick="startChatSupport()">
+                    <i class="fas fa-comment-dots"></i>
+                    شروع گفتگوی آنلاین
+                </button>
+            </div>
+        </section>
+        
+        <!-- تنظیمات -->
+        <section id="settings" class="content-section-mobile">
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-user-cog"></i>
+                    تنظیمات حساب
+                </h3>
+                
+                <div style="margin-bottom: var(--space-lg);">
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <span style="font-size: 14px; color: var(--text-primary);">حالت شب</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <span style="font-size: 14px; color: var(--text-primary);">اعلان‌ها</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                        <span style="font-size: 14px; color: var(--text-primary);">صدا</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; justify-content: space-between; padding: var(--space-md) 0;">
+                        <span style="font-size: 14px; color: var(--text-primary);">ویبره</span>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div style="margin-bottom: var(--space-lg);">
+                    <button class="btn-mobile btn-mobile-secondary" style="margin-bottom: var(--space-sm);" onclick="changePasswordMobile()">
+                        <i class="fas fa-key"></i>
+                        تغییر رمز عبور
+                    </button>
+                    <button class="btn-mobile btn-mobile-secondary" style="margin-bottom: var(--space-sm);" onclick="editProfileMobile()">
+                        <i class="fas fa-edit"></i>
+                        ویرایش پروفایل
+                    </button>
+                    <button class="btn-mobile btn-mobile-secondary" onclick="languageSettingsMobile()">
+                        <i class="fas fa-language"></i>
+                        زبان و منطقه
+                    </button>
+                </div>
+                
+                <button class="btn-mobile" style="background: rgba(239, 68, 68, 0.2); color: #ef4444; border: 1px solid rgba(239, 68, 68, 0.3);" onclick="logoutMobile()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    خروج از حساب
+                </button>
+            </div>
+            
+            <div class="mobile-card">
+                <h3 class="card-title-mobile">
+                    <i class="fas fa-info-circle"></i>
+                    درباره برنامه
+                </h3>
+                
+                <div style="text-align: center;">
+                    <div style="font-size: 36px; color: var(--primary); margin-bottom: var(--space-sm);">
+                        ⚡🏙️
+                    </div>
+                    <div style="font-size: 18px; font-weight: 900; color: var(--text-primary); margin-bottom: var(--space-xs);">
+                        SODmAX CityVerse
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: var(--space-lg);">
+                        نسخه ۲.۰.۰ | Pro Edition
+                    </div>
+                    
+                    <div style="font-size: 12px; color: var(--text-secondary); text-align: right; line-height: 1.6;">
+                        <p>پلتفرم پیشرفته درآمدزایی و بازی‌سازی</p>
+                        <p>استخراج هوشمند • شهر دیجیتال • کسب‌وکار آنلاین</p>
+                        <p>© ۲۰۲۴ تمامی حقوق محفوظ است</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- نوار پایین -->
+    <nav class="mobile-bottom-nav">
+        <a href="#dashboard" class="bottom-nav-item active" onclick="showSectionMobile('dashboard')">
+            <i class="fas fa-home bottom-nav-icon"></i>
+            <span class="bottom-nav-label">داشبورد</span>
+        </a>
+        <a href="#mining" class="bottom-nav-item" onclick="showSectionMobile('mining')">
+            <i class="fas fa-hard-hat bottom-nav-icon"></i>
+            <span class="bottom-nav-label">استخراج</span>
+        </a>
+        <a href="#wallet" class="bottom-nav-item" onclick="showSectionMobile('wallet')">
+            <i class="fas fa-wallet bottom-nav-icon"></i>
+            <span class="bottom-nav-label">کیف پول</span>
+        </a>
+        <a href="#missions" class="bottom-nav-item" onclick="showSectionMobile('missions')">
+            <i class="fas fa-tasks bottom-nav-icon"></i>
+            <span class="bottom-nav-label">مأموریت‌ها</span>
+        </a>
+        <a href="#rewards" class="bottom-nav-item" onclick="showSectionMobile('rewards')">
+            <i class="fas fa-gift bottom-nav-icon"></i>
+            <span class="bottom-nav-label">پاداش‌ها</span>
+        </a>
+    </nav>
+    
+    <!-- مودال کیف پول -->
+    <div class="modal-mobile-overlay" id="walletModal">
+        <div class="modal-mobile-content">
+            <div class="modal-header-mobile">
+                <h3 class="modal-title-mobile">کیف پول چند ارزی</h3>
+                <button class="close-modal-mobile" onclick="closeModalMobile('walletModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="margin-bottom: var(--space-xl);">
+                <div style="background: rgba(0, 102, 255, 0.15); padding: var(--space-lg); border-radius: var(--radius-lg); text-align: center; margin-bottom: var(--space-md);">
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: var(--space-sm);">موجودی SOD</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--primary);">1,845,200 SOD</div>
+                </div>
+                
+                <div style="background: rgba(0, 212, 170, 0.15); padding: var(--space-lg); border-radius: var(--radius-lg); text-align: center; margin-bottom: var(--space-md);">
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: var(--space-sm);">موجودی تومان</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--secondary);">28,400 تومان</div>
+                </div>
+                
+                <div style="background: rgba(59, 130, 246, 0.15); padding: var(--space-lg); border-radius: var(--radius-lg); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-tertiary); margin-bottom: var(--space-sm);">موجودی USDT</div>
+                    <div style="font-size: 24px; font-weight: 900; color: #3b82f6;">120.5 USDT</div>
+                </div>
+            </div>
+            
+            <div style="display: flex; gap: var(--space-sm);">
+                <button class="btn-mobile btn-mobile-success" style="flex: 1;" onclick="withdrawTomanMobile()">
+                    <i class="fas fa-download"></i>
+                    برداشت
+                </button>
+                <button class="btn-mobile btn-mobile-secondary" style="flex: 1;" onclick="buySodMobile()">
+                    <i class="fas fa-shopping-cart"></i>
+                    خرید
+                </button>
+                <button class="btn-mobile btn-mobile-primary" style="flex: 1;" onclick="convertCurrencyMobile()">
+                    <i class="fas fa-exchange-alt"></i>
+                    تبدیل
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- مودال کاربر -->
+    <div class="modal-mobile-overlay" id="userModal">
+        <div class="modal-mobile-content">
+            <div class="modal-header-mobile">
+                <h3 class="modal-title-mobile">پروفایل کاربری</h3>
+                <button class="close-modal-mobile" onclick="closeModalMobile('userModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="text-align: center; margin-bottom: var(--space-xl);">
+                <div class="user-avatar-mobile" style="width: 80px; height: 80px; margin: 0 auto var(--space-lg); font-size: 32px;">
+                    ع
+                </div>
+                <h4 style="font-size: 20px; font-weight: 900; margin-bottom: var(--space-xs); background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                    علی محمدی
+                </h4>
+                <p style="color: var(--text-tertiary); font-size: 12px;">
+                    <i class="fas fa-calendar-alt"></i> عضو از ۱۴۰۲/۰۵/۱۰
+                </p>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-sm); margin-bottom: var(--space-xl);">
+                <div style="background: rgba(255, 255, 255, 0.05); padding: var(--space-md); border-radius: var(--radius-lg); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-tertiary);">سطح</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--primary);">۵</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.05); padding: var(--space-md); border-radius: var(--radius-lg); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-tertiary);">درآمد کل</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--secondary);">۱۲۴K</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.05); padding: var(--space-md); border-radius: var(--radius-lg); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-tertiary);">زیرمجموعه</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--city-purple);">۲۴</div>
+                </div>
+                <div style="background: rgba(255, 255, 255, 0.05); padding: var(--space-md); border-radius: var(--radius-lg); text-align: center;">
+                    <div style="font-size: 12px; color: var(--text-tertiary);">مأموریت</div>
+                    <div style="font-size: 24px; font-weight: 900; color: var(--city-yellow);">۴۸</div>
+                </div>
+            </div>
+            
+            <button class="btn-mobile btn-mobile-primary" style="width: 100%;" onclick="editProfileMobile()">
+                <i class="fas fa-edit"></i>
+                ویرایش پروفایل
+            </button>
+        </div>
+    </div>
+    
+    <!-- مودال نوتیفیکیشن -->
+    <div class="modal-mobile-overlay" id="notificationModal">
+        <div class="modal-mobile-content">
+            <div class="modal-header-mobile">
+                <h3 class="modal-title-mobile">نوتیفیکیشن‌ها</h3>
+                <button class="close-modal-mobile" onclick="closeModalMobile('notificationModal')">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div style="max-height: 400px; overflow-y: auto;">
+                <div style="padding: var(--space-md); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">
+                        🎉 به روزرسانی جدید
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        سیستم 3D و افکت‌های جدید اضافه شد!
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px;">
+                        ۵ دقیقه پیش
+                    </div>
+                </div>
+                
+                <div style="padding: var(--space-md); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">
+                        💰 پاداش دریافت شد
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        مأموریت کلیک روزانه تکمیل شد! +۵۰۰ تومان
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px;">
+                        ۲ ساعت پیش
+                    </div>
+                </div>
+                
+                <div style="padding: var(--space-md); border-bottom: 1px solid rgba(255, 255, 255, 0.1);">
+                    <div style="font-size: 13px; font-weight: 800; color: var(--text-primary); margin-bottom: 4px;">
+                        🤝 دعوت موفق
+                    </div>
+                    <div style="font-size: 12px; color: var(--text-secondary);">
+                        دوست شما ثبت‌نام کرد! +۱,۰۰۰ تومان پاداش
+                    </div>
+                    <div style="font-size: 11px; color: var(--text-tertiary); margin-top: 6px;">
+                        ۱ روز پیش
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- کانتینر توست -->
+    <div class="toast-container-mobile" id="toastContainerMobile"></div>
+    
+    <script>
+        // ==================== سیستم موبایل ====================
+        class MobileCityVerse {
+            constructor() {
+                this.userData = {
+                    name: "علی محمدی",
+                    level: 5,
+                    totalEarned: 124500,
+                    referralCount: 24
+                };
+                
+                this.gameData = {
+                    sodBalance: 1845200,
+                    tomanBalance: 28400,
+                    miningPower: 18,
+                    miningMultiplier: 1,
+                    autoMining: false,
+                    todayEarned: 2450,
+                    totalMined: 1845200
+                };
+                
+                this.missions = {
+                    active: [
+                        { id: 1, name: "۱۰۰ کلیک در بازی", reward: 500, progress: 45, max: 100 },
+                        { id: 2, name: "دعوت ۵ دوست", reward: 1000, progress: 2, max: 5 }
+                    ]
+                };
+                
+                this.notifications = [
+                    { id: 1, title: "🎉 به روزرسانی جدید", message: "سیستم 3D و افکت‌های جدید اضافه شد!", time: "۵ دقیقه پیش" },
+                    { id: 2, title: "💰 پاداش دریافت شد", message: "مأموریت کلیک روزانه تکمیل شد! +۵۰۰ تومان", time: "۲ ساعت پیش" }
+                ];
+            }
+            
+            // استخراج
+            mine() {
+                const earned = this.gameData.miningPower * this.gameData.miningMultiplier;
+                
+                this.gameData.sodBalance += earned;
+                this.gameData.todayEarned += Math.floor(earned / 100);
+                this.gameData.totalMined += earned;
+                
+                // افزایش پیشرفت مأموریت
+                this.missions.active[0].progress++;
+                
+                return earned;
+            }
+            
+            // تکمیل مأموریت
+            completeMission(missionId) {
+                const mission = this.missions.active.find(m => m.id === missionId);
+                if (!mission) return false;
+                
+                this.gameData.tomanBalance += mission.reward;
+                this.userData.totalEarned += mission.reward;
+                
+                // حذف مأموریت تکمیل شده
+                this.missions.active = this.missions.active.filter(m => m.id !== missionId);
+                
+                return mission.reward;
+            }
+            
+            // افزایش قدرت
+            boostMining() {
+                if (this.gameData.sodBalance < 5000) {
+                    return false;
+                }
+                
+                this.gameData.sodBalance -= 5000;
+                this.gameData.miningMultiplier = 3;
+                
+                // بازگشت به حالت عادی بعد از 30 ثانیه
+                setTimeout(() => {
+                    this.gameData.miningMultiplier = 1;
+                }, 30000);
+                
+                return true;
+            }
+            
+            // ارتقاء ماینر
+            upgradeMiner() {
+                const cost = 50000;
+                if (this.gameData.sodBalance < cost) {
+                    return false;
+                }
+                
+                this.gameData.sodBalance -= cost;
+                this.gameData.miningPower += 5;
+                return true;
+            }
+            
+            // برداشت تومان
+            withdrawToman() {
+                if (this.gameData.tomanBalance < 10000) {
+                    return false;
+                }
+                
+                const amount = this.gameData.tomanBalance;
+                this.gameData.tomanBalance = 0;
+                return amount;
+            }
+            
+            // فرمت اعداد
+            formatNumber(num) {
+                if (num >= 1000000) return (num / 1000000).toFixed(2) + 'M';
+                if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+                return num.toLocaleString('fa-IR');
+            }
+        }
+
+        // ==================== رابط کاربری موبایل ====================
+        const mobileClient = new MobileCityVerse();
+
+        // راه‌اندازی
+        function initializeMobile() {
+            updateMobileUI();
+            updateCurrentTime();
+            vibrateTest();
+            
+            console.log('📱 SODmAX CityVerse Mobile راه‌اندازی شد!');
+        }
+
+        // بروزرسانی UI
+        function updateMobileUI() {
+            // آمار سریع
+            document.querySelectorAll('.stat-main-mobile')[0].textContent = mobileClient.formatNumber(mobileClient.gameData.sodBalance);
+            document.querySelectorAll('.stat-main-mobile')[1].textContent = mobileClient.formatNumber(mobileClient.gameData.tomanBalance);
+            document.querySelectorAll('.stat-main-mobile')[2].textContent = mobileClient.userData.referralCount;
+            
+            // استخراج
+            document.getElementById('clickRewardMobile').textContent = `+${mobileClient.gameData.miningPower * mobileClient.gameData.miningMultiplier} SOD`;
+            document.getElementById('miningPowerMobile').textContent = `${mobileClient.gameData.miningPower * mobileClient.gameData.miningMultiplier}x`;
+            document.getElementById('miningTodayMobile').textContent = mobileClient.formatNumber(mobileClient.gameData.todayEarned);
+            document.getElementById('miningTotalMobile').textContent = mobileClient.formatNumber(mobileClient.gameData.totalMined);
+            
+            // به‌روزرسانی پیشرفت مأموریت‌ها
+            const mission1 = mobileClient.missions.active[0];
+            if (mission1) {
+                document.querySelector('.progress-fill-mobile').style.width = `${(mission1.progress / mission1.max) * 100}%`;
+                document.querySelector('.progress-text-mobile span:last-child').textContent = 
+                    `${mission1.progress}/${mission1.max}`;
+            }
+            
+            // نوتیفیکیشن
+            document.querySelector('.notification-badge').textContent = mobileClient.notifications.length;
+        }
+
+        // نمایش توست
+        function showToastMobile(title, message) {
+            const container = document.getElementById('toastContainerMobile');
+            const toast = document.createElement('div');
+            toast.className = 'toast-mobile';
+            toast.innerHTML = `
+                <div class="toast-icon-mobile">
+                    <i class="fas fa-bell"></i>
+                </div>
+                <div class="toast-content-mobile">
+                    <div class="toast-title-mobile">${title}</div>
+                    <div class="toast-message-mobile">${message}</div>
+                </div>
+            `;
+            
+            container.appendChild(toast);
+            
+            // حذف خودکار
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // نمایش سکشن
+        function showSectionMobile(sectionId) {
+            // پنهان کردن همه سکشن‌ها
+            document.querySelectorAll('.content-section-mobile').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // نمایش سکشن انتخاب شده
+            document.getElementById(sectionId).classList.add('active');
+            
+            // به‌روزرسانی منوی پایین
+            document.querySelectorAll('.bottom-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            document.querySelector(`[href="#${sectionId}"]`).classList.add('active');
+            
+            // بستن منو
+            closeMenu();
+            
+            // اسکرول به بالا
+            window.scrollTo(0, 0);
+        }
+
+        // مدیریت منو
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        function closeMenu() {
+            document.getElementById('mobileMenu').classList.remove('active');
+        }
+
+        // مدیریت مودال
+        function showModalMobile(modalId) {
+            document.getElementById(modalId).classList.add('active');
+            closeMenu();
+        }
+
+        function closeModalMobile(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ==================== عملکردها ====================
+        function manualMineMobile() {
+            const earned = mobileClient.mine();
+            updateMobileUI();
+            showToastMobile('⚡ استخراج موفق', `+${earned} SOD دریافت کردید!`);
+            
+            // افکت ویبره
+            if (navigator.vibrate) navigator.vibrate(50);
+            
+            // افکت بصری
+            createMiningEffectMobile(earned);
+        }
+
+        function toggleAutoMiningMobile() {
+            mobileClient.gameData.autoMining = !mobileClient.gameData.autoMining;
+            showToastMobile(
+                mobileClient.gameData.autoMining ? '🤖 استخراج خودکار' : '⏹️ استخراج دستی',
+                mobileClient.gameData.autoMining ? 'استخراج خودکار فعال شد!' : 'استخراج خودکار متوقف شد'
+            );
+        }
+
+        function boostMiningMobile() {
+            if (mobileClient.boostMining()) {
+                updateMobileUI();
+                showToastMobile('⚡ افزایش قدرت', 'قدرت استخراج شما ۳ برابر شد! (۳۰ ثانیه)');
+            } else {
+                showToastMobile('⚠️ خطا', 'موجودی SOD کافی نیست!');
+            }
+        }
+
+        function upgradeMinerMobile() {
+            if (mobileClient.upgradeMiner()) {
+                updateMobileUI();
+                showToastMobile('🆙 ارتقاء موفق', 'قدرت ماینر +۵ افزایش یافت!');
+            } else {
+                showToastMobile('⚠️ خطا', 'موجودی SOD کافی نیست!');
+            }
+        }
+
+        function completeMissionMobile(missionId) {
+            const reward = mobileClient.completeMission(missionId);
+            if (reward) {
+                updateMobileUI();
+                showToastMobile('✅ مأموریت تکمیل شد', `+${reward.toLocaleString('fa-IR')} تومان دریافت کردید!`);
+            }
+        }
+
+        function claimRewardMobile(type) {
+            const rewards = {
+                sod: { amount: 10000, message: '۱۰,۰۰۰ SOD دریافت کردید!' },
+                toman: { amount: 5000, message: '۵,۰۰۰ تومان دریافت کردید!' },
+                boost: { amount: 3, message: 'افزایش قدرت ۳x فعال شد!' },
+                premium: { amount: 7, message: '۷ روز اشتراک Pro دریافت کردید!' }
+            };
+            
+            const reward = rewards[type];
+            if (reward) {
+                if (type === 'sod') mobileClient.gameData.sodBalance += reward.amount;
+                if (type === 'toman') mobileClient.gameData.tomanBalance += reward.amount;
+                
+                updateMobileUI();
+                showToastMobile('🎁 پاداش دریافت شد', reward.message);
+            }
+        }
+
+        function claimAllRewardsMobile() {
+            mobileClient.gameData.sodBalance += 10000;
+            mobileClient.gameData.tomanBalance += 5000;
+            mobileClient.gameData.miningMultiplier = Math.max(mobileClient.gameData.miningMultiplier, 3);
+            
+            updateMobileUI();
+            showToastMobile('🎁 همه پاداش‌ها', 'تمام پاداش‌ها دریافت شدند!');
+        }
+
+        function claimDailyReward() {
+            const reward = 1000;
+            mobileClient.gameData.tomanBalance += reward;
+            updateMobileUI();
+            showToastMobile('📅 پاداش روزانه', `+${reward.toLocaleString('fa-IR')} تومان دریافت کردید!`);
+        }
+
+        function withdrawTomanMobile() {
+            const amount = mobileClient.withdrawToman();
+            if (amount) {
+                updateMobileUI();
+                showToastMobile('✅ درخواست ثبت شد', 
+                    `${mobileClient.formatNumber(amount)} تومان برداشت شما ثبت شد.\nطی ۲۴ ساعت کاری واریز خواهد شد.`
+                );
+                closeModalMobile('walletModal');
+            } else {
+                showToastMobile('⚠️ خطا', 'حداقل مبلغ برداشت ۱۰,۰۰۰ تومان است');
+            }
+        }
+
+        function buySodMobile() {
+            showToastMobile('🛒 خرید SOD', 'صفحه خرید به زودی فعال خواهد شد!');
+        }
+
+        function convertCurrencyMobile() {
+            showToastMobile('💰 تبدیل ارز', 'سیستم تبدیل ارز به زودی فعال خواهد شد!');
+        }
+
+        function showAllMissionsMobile() {
+            showSectionMobile('missions');
+            showToastMobile('📋 همه مأموریت‌ها', 'لیست کامل مأموریت‌ها نمایش داده شد');
+        }
+
+        function showMiningStatsMobile() {
+            showSectionMobile('mining');
+        }
+
+        function showNotificationsMobile() {
+            showModalMobile('notificationModal');
+        }
+
+        function startChatSupport() {
+            showToastMobile('💬 پشتیبانی', 'اتصال به اپراتور...');
+        }
+
+        function editProfileMobile() {
+            showToastMobile('👤 ویرایش پروفایل', 'صفحه ویرایش پروفایل به زودی فعال خواهد شد!');
+        }
+
+        function changePasswordMobile() {
+            showToastMobile('🔐 تغییر رمز عبور', 'صفحه تغییر رمز عبور به زودی فعال خواهد شد!');
+        }
+
+        function languageSettingsMobile() {
+            showToastMobile('🌐 زبان و منطقه', 'تنظیمات زبان به زودی فعال خواهد شد!');
+        }
+
+        function logoutMobile() {
+            if (confirm('آیا از خروج از حساب کاربری خود مطمئن هستید؟')) {
+                showToastMobile('👋 خروج از حساب', 'در حال خروج...');
+                setTimeout(() => {
+                    showToastMobile('✅ خارج شدید', 'با موفقیت از حساب کاربری خارج شدید');
+                }, 1500);
+            }
+        }
+
+        // ==================== ابزارها ====================
+        function updateCurrentTime() {
+            const now = new Date();
+            const time = now.toLocaleTimeString('fa-IR', { 
+                hour: '2-digit', 
+                minute: '2-digit' 
+            });
+            
+            // در صورت نیاز می‌توانید زمان را در جایی نمایش دهید
+            // document.getElementById('currentTime').textContent = time;
+        }
+
+        function vibrateTest() {
+            // تست ویبره در صورت پشتیبانی
+            if (navigator.vibrate) {
+                // ویبره کوتاه برای تأیید لود
+                navigator.vibrate([100]);
+            }
+        }
+
+        function createMiningEffectMobile(amount) {
+            const effect = document.createElement('div');
+            effect.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                color: var(--primary-light);
+                font-weight: 900;
+                font-size: 24px;
+                pointer-events: none;
+                z-index: 1000;
+                text-shadow: 0 0 20px var(--primary);
+                animation: miningEffectMobile 1s ease-out forwards;
+            `;
+            
+            effect.textContent = `+${amount}`;
+            document.body.appendChild(effect);
+            
+            setTimeout(() => effect.remove(), 1000);
+        }
+
+        // اضافه کردن استایل انیمیشن
+        if (!document.querySelector('#miningEffectMobileStyle')) {
+            const style = document.createElement('style');
+            style.id = 'miningEffectMobileStyle';
+            style.textContent = `
+                @keyframes miningEffectMobile {
+                    0% { 
+                        opacity: 1; 
+                        transform: translate(-50%, -50%) scale(1); 
+                    }
+                    100% { 
+                        opacity: 0; 
+                        transform: translate(-50%, -100px) scale(1.5); 
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ==================== رویدادها ====================
+        document.addEventListener('DOMContentLoaded', initializeMobile);
+
+        // کلیک خارج از منو
+        document.addEventListener('click', function(event) {
+            const menu = document.getElementById('mobileMenu');
+            const menuBtn = document.querySelector('.header-btn:nth-child(2)');
+            
+            if (menu.classList.contains('active') && 
+                !menu.contains(event.target) && 
+                !menuBtn.contains(event.target)) {
+                closeMenu();
+            }
+        });
+
+        // کلیک خارج از مودال
+        document.addEventListener('click', function(event) {
+            if (event.target.classList.contains('modal-mobile-overlay')) {
+                event.target.classList.remove('active');
+            }
+        });
+
+        // جلوگیری از اسکرول هنگام باز بودن منو یا مودال
+        document.addEventListener('touchmove', function(event) {
+            if (document.getElementById('mobileMenu').classList.contains('active') || 
+                document.querySelector('.modal-mobile-overlay.active')) {
+                event.preventDefault();
+            }
+        }, { passive: false });
+
+        // استایل سوئیچ
+        if (!document.querySelector('#switchStyle')) {
+            const switchStyle = document.createElement('style');
+            switchStyle.id = 'switchStyle';
+            switchStyle.textContent = `
+                .switch {
+                    position: relative;
+                    display: inline-block;
+                    width: 50px;
+                    height: 26px;
+                }
+                
+                .switch input {
+                    opacity: 0;
+                    width: 0;
+                    height: 0;
+                }
+                
+                .slider {
+                    position: absolute;
+                    cursor: pointer;
+                    top: 0;
+                    left: 0;
+                    right: 0;
+                    bottom: 0;
+                    background-color: rgba(255, 255, 255, 0.2);
+                    transition: .4s;
+                }
+                
+                .slider:before {
+                    position: absolute;
+                    content: "";
+                    height: 18px;
+                    width: 18px;
+                    left: 4px;
+                    bottom: 4px;
+                    background-color: white;
+                    transition: .4s;
+                }
+                
+                input:checked + .slider {
+                    background-color: var(--primary);
+                }
+                
+                input:checked + .slider:before {
+                    transform: translateX(24px);
+                }
+                
+                .slider.round {
+                    border-radius: 34px;
+                }
+                
+                .slider.round:before {
+                    border-radius: 50%;
+                }
+            `;
+            document.head.appendChild(switchStyle);
+        }
+    </script>
+</body>
+</html>
